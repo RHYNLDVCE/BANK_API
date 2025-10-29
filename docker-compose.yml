@@ -1,0 +1,23 @@
+services:
+  # The PostgreSQL Database Service
+  db:
+    image: postgres:16
+    volumes:
+      - bank_api_data:/var/lib/postgresql/data/
+    env_file:
+      - .env
+  # The Django Web Application Service
+  web:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8500
+    volumes:
+      - .:/app
+    ports:
+      - "8500:8500"
+    env_file:
+      - .env
+    depends_on:
+      - db
+ 
+volumes:
+  bank_api_data:
